@@ -1,0 +1,108 @@
+description:
+  human:
+    en_US: Sending a group message on Wecom via the webhook of group bot
+    pt_BR: Sending a group message on Wecom via the webhook of group bot
+    zh_Hans: 通过企业微信的群机器人webhook发送群消息
+  llm: A tool for sending messages to a chat group on Wecom(企业微信) .
+extra:
+  python:
+    source: tools/wecom_group_bot.py
+identity:
+  author: Bowen Liang
+  icon: icon.svg
+  label:
+    en_US: Send Group Message
+    pt_BR: Send Group Message
+    zh_Hans: 发送群消息
+  name: wecom_group_bot
+parameters:
+- form: form
+  human_description:
+    en_US: Wecom Group bot webhook key
+    pt_BR: Wecom Group bot webhook key
+    zh_Hans: 群机器人webhook的key
+  label:
+    en_US: Wecom Group bot webhook key
+    pt_BR: Wecom Group bot webhook key
+    zh_Hans: 群机器人webhook的key
+  name: hook_key
+  required: true
+  type: secret-input
+  
+- form: form
+  human_description:
+    en_US: File server address <http://url>
+    zh_Hans: 文件服务器地址<http://url>,即dify地址
+  label:
+    en_US: Sending files or pictures is required
+    zh_Hans: 发送文件或图片必填
+  name: file_url
+  required: false
+  type: string
+
+- form: llm
+  name: file
+  type: file
+  required: false
+  label:
+    en_US: file
+    zh_Hans: 群消息文件或图片
+    pt_BR: file
+  human_description:
+    en_US: "ai_translator"
+    zh_Hans: "ai_translator"
+    pt_BR: "ai_translator"
+  llm_description: "ai_translator"
+
+- form: llm
+  human_description:
+    en_US: Content to sent to the group.
+    pt_BR: Content to sent to the group.
+    zh_Hans: 群消息文本
+  label:
+    en_US: content
+    pt_BR: content
+    zh_Hans: 消息内容
+  llm_description: Content of the message
+  name: content
+  required: true
+  type: string
+- default: text
+  form: form
+  human_description:
+    en_US: Wecom Group bot message type
+    pt_BR: Wecom Group bot message type
+    zh_Hans: 群机器人webhook的消息类型
+  label:
+    en_US: Wecom Group bot message type
+    pt_BR: Wecom Group bot message type
+    zh_Hans: 群机器人webhook的消息类型
+  name: message_type
+  options:
+  - label:
+      en_US: Text
+      pt_BR: Text
+      zh_Hans: 文本
+    value: text
+  - label:
+      en_US: Markdown
+      pt_BR: Markdown
+      zh_Hans: Markdown
+    value: markdown
+  - label:
+      en_US: Markdown V2
+      pt_BR: Markdown V2
+      zh_Hans: Markdown V2
+    value: markdown_v2
+  - label:
+      en_US: file
+      pt_BR: file
+      zh_Hans: 文件
+    value: file
+  - label:
+      en_US: png
+      pt_BR: png
+      zh_Hans: 图片
+    value: png
+  required: true
+  type: select
