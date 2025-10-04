@@ -29,10 +29,7 @@ class WecomGroupBotTool(Tool):
             yield self.create_text_message("Invalid parameter content")
         hook_key = tool_parameters.get("hook_key", "")
 
-        file_url = tool_parameters.get("file_url", "")
 
-        if file_url[-1] == '/':
-            file_url = file_url[:-1]
 
         if not is_valid_uuid(hook_key):
             yield self.create_text_message(f"Invalid parameter hook_key ${hook_key}, not a valid UUID")
@@ -42,6 +39,10 @@ class WecomGroupBotTool(Tool):
         elif  message_type == "markdown_v2":
             payload = {"msgtype": "markdown_v2", "markdown_v2": {"content": content}}
         elif message_type == "file":
+            file_url = tool_parameters.get("file_url", "")
+
+            if file_url[-1] == '/':
+                file_url = file_url[:-1]
             # 处理文件类型消息 - 直接从网络下载并上传
             if not file:
                 yield self.create_text_message("File parameter is required for file message type")
@@ -81,7 +82,10 @@ class WecomGroupBotTool(Tool):
         elif  message_type == "png":
             file_path = file.url
             file_size = file.size
+            file_url = tool_parameters.get("file_url", "")
 
+            if file_url[-1] == '/':
+                file_url = file_url[:-1]
             if file_size > 1024 * 1024 * 2:  # 2MB
                 yield self.create_text_message("Failed to send the png message, the file size cannot exceed 2MB")
 
